@@ -3,6 +3,15 @@ import XCTest
 
 final class SettingsSearchIndexTests: XCTestCase {
 
+    func testPhraseBonusStartsAtWordBoundary() {
+        let items = ["Submenu bar menu", "Show menu bar"].map { title in
+            SettingsSearchItem(id: title, tabID: "t", sectionAnchor: "a",
+                               title: title, tabTitle: "General", sectionTitle: "Behavior", keywords: [])
+        }
+        let results = SettingsSearchIndex(items: items).search(query: "menu bar")
+        XCTAssertEqual(results.first?.item.title, "Show menu bar")
+    }
+
     private func makeIndex() -> SettingsSearchIndex {
         SettingsSearchIndex(items: [
             SettingsSearchItem(id: "general.launchAtLogin", tabID: "general", sectionAnchor: "general.behavior",

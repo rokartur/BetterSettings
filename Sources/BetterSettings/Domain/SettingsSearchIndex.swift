@@ -86,7 +86,7 @@ public struct SettingsSearchIndex: Sendable {
 
     private static func containsWordPrefix(in fields: [String], token: String) -> Bool {
         fields.contains { field in
-            field.split(separator: " ").contains { $0.hasPrefix(token) }
+            field.hasPrefix(token) || field.contains(" " + token)
         }
     }
 
