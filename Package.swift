@@ -1,5 +1,9 @@
 // swift-tools-version:6.0
+import Foundation
 import PackageDescription
+
+// SDK version the demo claims to link against; AppKit picks its compatibility behavior from it.
+let demoSDK = ProcessInfo.processInfo.environment["BETTER_SETTINGS_DEMO_SDK"] ?? "27.0"
 
 let package = Package(
     name: "BetterSettings",
@@ -33,6 +37,11 @@ let package = Package(
             dependencies: ["BetterSettings"],
             swiftSettings: [
                 .swiftLanguageMode(.v6)
+            ],
+            // SwiftPM stamps sdk = minos (13.0); AppKit then runs the demo in old-SDK
+            // compatibility mode, which draws bands around the sidebar accessories on macOS 26+.
+            linkerSettings: [
+                .unsafeFlags(["-Xlinker", "-platform_version", "-Xlinker", "macos", "-Xlinker", "13.0", "-Xlinker", demoSDK])
             ]
         ),
         .testTarget(

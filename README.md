@@ -127,6 +127,16 @@ swift run better-settings-demo
 Opens a three-tab settings window (General / Appearance / About) wired exactly as
 above. Doubles as a compile-time contract for the public API.
 
+The demo links as if built with the macOS 27 SDK. To see how a host app built
+with an older SDK looks, set `BETTER_SETTINGS_DEMO_SDK`:
+
+```
+BETTER_SETTINGS_DEMO_SDK=15.0 swift run better-settings-demo
+```
+
+This changes only AppKit's SDK compatibility behavior. It does not emulate an
+older macOS; the window still runs the code paths of the macOS it runs on.
+
 ## Development
 
 ```bash
